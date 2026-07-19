@@ -1,38 +1,44 @@
-import NavBar from "./NavBar";
-import Slider from "./Slider";
-import ProductsList from "./ProductsList";
-import { Route,Routes,Link } from "react-router-dom";
-import About from "./About";
-import ProductDetils from "./ProductDetils";
-import Admin from "./Admin";
-import Add from "./Add";
-import Delete from "./Delete";
+// import { useEffect, useState } from "react";
+// import NotificationBell from "./components/NotificationBell";
+// import NotificationList from "./components/NotificationList";
+// import { initFirebase, listenNotification } from "./firebase";
+import AuthProvider from "./context/authContext";
+import ChatProvider from "./context/ChatContext";
+import ChatPage from "./pages/ChatPage";
+import AppRoutes from "./routers/AppRoutes";
+import "./index.css"
+
 function App() {
+  // const [count, setCount] = useState(0);
+
+  // useEffect(() => {
+  //   initFirebase();
+
+  //   listenNotification((payload) => {
+  //     console.log(payload);
+
+  //     new Notification(
+  //       payload.notification.title,
+
+  //       {
+  //         body: payload.notification.body,
+  //       },
+  //     );
+
+  //     setCount((c) => c + 1);
+  //   });
+  // }, []);
+  // <div style={{ padding: 30 }}>
+  //   <NotificationBell count={count} />
+  //   <hr />
+  //   <NotificationList />
+  // </div>
   return (
-    <div className="App">
-   <div className="">
-  
-    <NavBar></NavBar>
-   <Routes>
-<Route path="/"
-element={
-  <>
-<Slider></Slider>
-  <ProductsList></ProductsList>
-  </>
-  }/>
-
-
-  <Route path="about" element={<About/>} />
-  <Route path="admin" element={<Admin/>} />
-  <Route path="add" element={<Add/>} />
-  <Route path="delete" element={<Delete/>} />
-  <Route path="products/:proId" element={<ProductDetils/>} />
- 
-
-   </Routes>
-   </div>
-    </div>
+    <AuthProvider>
+      <ChatProvider>
+        <AppRoutes />
+      </ChatProvider>
+    </AuthProvider>
   );
 }
 
